@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUAX Foundry — Metal Prints</title>
+<meta name="description" content="FUAX Foundry metal prints. Bay Photo metal, made to order. Four sizes, framed or unframed.">
+<!--
+  FUAX FOUNDRY — metal print shop. Pronounced "fox". Spelling stays F.U.A.X / FUAX.
+  HOW TO WIRE THE BUY BUTTONS (do this after the Stripe Dashboard build):
+  - Search this file for STRIPE_LINK_8X10, STRIPE_LINK_12X18, STRIPE_LINK_16X20, STRIPE_LINK_20X30
+  - Replace each placeholder ("#") with the real Stripe Payment Link URL for that size.
+  - The buttons are disabled until then, on purpose. Do NOT invent a link URL.
+  HOW TO ADD PHOTOS:
+  - Drop JPGs into photos/ named photo-01.jpg, photo-02.jpg, photo-03.jpg (and so on).
+  - Then in the PHOTOS section below, change data-photo="photo-01" etc. to match,
+    or copy a whole <article class="print-card"> block and change the number.
+  - See photos/README.md for the full drop-in instructions.
+-->
+<style>
+  :root{
+    --carbon:#0C0C0E; --fox:#852E0C; --engine:#CE2029; --rust:#7A3B1C;
+    --slate:#646E7A; --concrete:#35352F; --bone:#EDEDE6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--carbon);color:var(--bone);
+    font-family:"Sarpanch",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  a{color:var(--bone)}
+  header{padding:48px 20px 28px;text-align:center;border-bottom:3px solid var(--fox)}
+  h1{font-family:"Rubik Distressed",cursive,serif;font-size:clamp(2.2rem,7vw,4rem);
+    letter-spacing:.04em;margin:0;line-height:1}
+  h1 .fx{color:var(--fox)}
+  .tag{color:var(--slate);text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;margin-top:12px}
+  main{max-width:1000px;margin:0 auto;padding:28px 20px 64px}
+  h2{font-size:1.4rem;border-left:6px solid var(--fox);padding-left:12px;margin:36px 0 16px}
+  p.lede{font-size:1.1rem;max-width:70ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .print-card{background:var(--concrete);border:1px solid #444;padding:0;overflow:hidden}
+  .print-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#222}
+  .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:24px;color:var(--slate);border-bottom:1px solid #444;
+    background:repeating-linear-gradient(45deg,#16161a,#16161a 12px,#1c1c21 12px,#1c1c21 24px)}
+  .ph b{color:var(--bone);display:block;font-size:1.1rem}
+  .card-body{padding:16px}
+  .card-body h3{margin:0 0 4px;font-size:1.2rem}
+  .card-body .from{color:var(--slate);margin:0 0 12px}
+  .buy{display:block;width:100%;text-align:center;padding:12px;background:var(--fox);color:var(--bone);
+    text-decoration:none;font-weight:700;letter-spacing:.05em;border:0;cursor:pointer}
+  .buy[disabled]{background:#444;color:#999;cursor:not-allowed}
+  .buy:not([disabled]):hover{background:var(--engine)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--concrete);font-size:.95rem}
+  th,td{border:1px solid #444;padding:8px 10px;text-align:left}
+  th{background:#1c1c21}
+  td.num,th.num{text-align:right}
+  .note{background:#1c1c21;border:1px solid var(--rust);padding:16px;margin:20px 0}
+  .note b{color:#fff}
+  ul{padding-left:20px}
+  footer{border-top:3px solid var(--fox);padding:24px 20px;text-align:center;color:var(--slate)}
+  .placeholder-banner{background:var(--rust);color:#fff;text-align:center;padding:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="placeholder-banner">SHOP IN PROGRESS — BUY BUTTONS GO LIVE WHEN THE STRIPE LINKS ARE WIRED IN</div>
+<header>
+  <h1><span class="fx">F.U.A.X</span> FOUNDRY</h1>
+  <div class="tag">Metal Prints &middot; Made to order &middot; Bay Photo</div>
+</header>
+<main>
+  <p class="lede">Metal prints from the FUAX Foundry. Each one is printed on metal by Bay Photo and made to order — no stock, no warehouse, just your print, made when you buy it.</p>
+
+  <h2>The prints</h2>
+  <p>Drop your photos in <code>photos/</code> — see <a href="photos/README.md">photos/README.md</a>. Three slots are built in; copy a card to add more.</p>
+  <div class="grid">
+    <article class="print-card" data-photo="photo-01">
+      <div class="ph"><div><b>PHOTO 01</b>Drop <code>photo-01.jpg</code><br>in <code>photos/</code></div></div>
+      <div class="card-body">
+        <h3>Print 01</h3>
+        <p class="from">From $38.99 — 8&times;10 unframed</p>
+        <p>Your title and a line about this photo go here.</p>
+      </div>
+    </article>
+    <article class="print-card" data-photo="photo-02">
+      <div class="ph"><div><b>PHOTO 02</b>Drop <code>photo-02.jpg</code><br>in <code>photos/</code></div></div>
+      <div class="card-body">
+        <h3>Print 02</h3>
+        <p class="from">From $38.99 — 8&times;10 unframed</p>
+        <p>Your title and a line about this photo go here.</p>
+      </div>
+    </article>
+    <article class="print-card" data-photo="photo-03">
+      <div class="ph"><div><b>PHOTO 03</b>Drop <code>photo-03.jpg</code><br>in <code>photos/</code></div></div>
+      <div class="card-body">
+        <h3>Print 03</h3>
+        <p class="from">From $38.99 — 8&times;10 unframed</p>
+        <p>Your title and a line about this photo go here.</p>
+      </div>
+    </article>
+  </div>
+
+  <h2>Prices — pick a size, then your options at checkout</h2>
+  <p>Price is the print in High Gloss or Satin, unframed. Mid-Gloss, presentations, frames and Signed Edition are picked at checkout on the Stripe link for that size.</p>
+  <table>
+    <tr><th>Size</th><th class="num">Print only</th><th class="num">Mid-Gloss</th><th class="num">Black 3/4&quot; Standout</th><th class="num">Slim Float frame</th><th class="num">Wide Metal frame</th></tr>
+    <tr><td>8&times;10</td><td class="num">$38.99</td><td class="num">$42.89</td><td class="num">$66.18</td><td class="num">$123.81</td><td class="num">$166.92</td></tr>
+    <tr><td>12&times;18</td><td class="num">$89.93</td><td class="num">$93.83</td><td class="num">$142.04</td><td class="num">$231.15</td><td class="num">$258.48</td></tr>
+    <tr><td>16&times;20</td><td class="num">$133.13</td><td class="num">$137.03</td><td class="num">$188.25</td><td class="num">$302.58</td><td class="num">$318.59</td></tr>
+    <tr><td>20&times;30</td><td class="num">$247.50</td><td class="num">$251.40</td><td class="num">$356.28</td><td class="num">$482.94</td><td class="num">$482.34</td></tr>
+  </table>
+  <p>Large Stainless Posts: add $52.64 to the unframed price at 8&times;10 ($91.62 total), $142.56 at 12&times;18, $185.76 at 16&times;20, $300.14 at 20&times;30. Mid-Gloss on a framed print: +$3.90. Rounded corners (1/8&quot;): +$3.00 — Slim Float and unframed only, not Standout or Wide Metal frames.</p>
+
+  <h2>Buy</h2>
+  <p>One link per size. Pick your size, then your surface, presentation, frame and Signed Edition at checkout. Payment is through Stripe — you pay right there, no invoice, no waiting.</p>
+  <div class="grid">
+    <!-- STRIPE_LINK_8X10: replace href="#" with the real 8x10 Stripe Payment Link, remove disabled -->
+    <a class="buy" href="#" data-stripe="STRIPE_LINK_8X10" disabled aria-disabled="true">8&times;10 — from $38.99 — LINK COMING SOON</a>
+    <!-- STRIPE_LINK_12X18 -->
+    <a class="buy" href="#" data-stripe="STRIPE_LINK_12X18" disabled aria-disabled="true">12&times;18 — from $89.93 — LINK COMING SOON</a>
+    <!-- STRIPE_LINK_16X20 -->
+    <a class="buy" href="#" data-stripe="STRIPE_LINK_16X20" disabled aria-disabled="true">16&times;20 — from $133.13 — LINK COMING SOON</a>
+    <!-- STRIPE_LINK_20X30 -->
+    <a class="buy" href="#" data-stripe="STRIPE_LINK_20X30" disabled aria-disabled="true">20&times;30 — from $247.50 — LINK COMING SOON</a>
+  </div>
+
+  <h2>Options</h2>
+  <ul>
+    <li><b>Surfaces:</b> High Gloss, Mid-Gloss (+$3.90), Satin. No Sheer.</li>
+    <li><b>Presentations (unframed):</b> No Float Mount, Large Stainless Posts, Black 3/4&quot; Standout Mount.</li>
+    <li><b>Frames (5):</b> Modern Metal Slim Float — Black, Modern Metal Slim Float — Dark Pewter, Black Metal Wide, Dark Pewter Metal Wide, Silver Metal Wide.</li>
+    <li><b>Corners:</b> Sharp Square, or 1/8&quot; Rounded (+$3.00, not on Standout or Wide Metal).</li>
+    <li><b>Signed Edition:</b> +$99 on any print. Black or Bronze ink only. The signature is placed by Bay Photo — the sig file is only uploaded after the first signed print sells, so the first signed order takes a little longer.</li>
+  </ul>
+
+  <div class="note">
+    <b>Shipping &amp; timing.</b> You pay Bay Photo's actual shipping at checkout — Economy $7.99 or Standard $11.99 right now (peak surcharge until Jan 17, 2027, then $5.99 / $9.99). No sales tax — Oregon. US only. Made to order: about 2–3 business days production unframed, 6–7 framed, then shipping.
+  </div>
+
+  <h2>Also from FUAX</h2>
+  <p>Tees and the .fuaxSociety — <a href="https://fuax-gear-shop.fourthwall.com">fuax-gear-shop.fourthwall.com</a></p>
+  <p>Questions / support: <a href="mailto:fuax.machine@gmail.com">fuax.machine@gmail.com</a></p>
+</main>
+<footer>
+  FUAX Foundry — the feral fox — f0x0<br>
+  Metal prints made to order by Bay Photo. Prices in USD.
+</footer>
+<script>
+  // Stripe links: replace the "#" values with the real Payment Link URLs.
+  // Keep the buttons disabled until a real URL is in place.
+  const STRIPE_LINKS = {
+    STRIPE_LINK_8X10: "#",
+    STRIPE_LINK_12X18: "#",
+    STRIPE_LINK_16X20: "#",
+    STRIPE_LINK_20X30: "#"
+  };
+  document.querySelectorAll('a.buy[data-stripe]').forEach(function (el) {
+    const url = STRIPE_LINKS[el.dataset.stripe];
+    if (url && url !== "#") { el.href = url; el.removeAttribute('disabled'); el.removeAttribute('aria-disabled'); el.textContent = el.textContent.replace(' — LINK COMING SOON', ''); }
+  });
+  // Photo slots: if photos/photo-01.jpg (etc.) exists, swap the placeholder for the image.
+  document.querySelectorAll('.print-card[data-photo]').forEach(function (card) {
+    const name = card.dataset.photo;
+    const img = new Image();
+    img.onload = function () {
+      const ph = card.querySelector('.ph');
+      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpg'; real.alt = name; ph.replaceWith(real); }
+    };
+    img.src = 'photos/' + name + '.jpg';
+  });
+</script>
+</body>
+</html>
