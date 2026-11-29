@@ -146,10 +146,10 @@
   // Stripe links: replace the "#" values with the real Payment Link URLs.
   // Keep the buttons disabled until a real URL is in place.
   const STRIPE_LINKS = {
-    STRIPE_LINK_8X10: "#",
-    STRIPE_LINK_12X18: "#",
-    STRIPE_LINK_16X20: "#",
-    STRIPE_LINK_20X30: "#"
+    STRIPE_LINK_8X10: "https://buy.stripe.com/7sYeVd2dg3izgaB5cKbjW08",
+    STRIPE_LINK_12X18: "https://buy.stripe.com/3cIfZh6tw06n3nP0WubjW09",
+    STRIPE_LINK_16X20: "https://buy.stripe.com/28EfZhf02g5lgaBcFcbjW0a",
+    STRIPE_LINK_20X30: "https://buy.stripe.com/28E3cv5ps06n2jL48GbjW0b"
   };
   document.querySelectorAll('a.buy[data-stripe]').forEach(function (el) {
     const url = STRIPE_LINKS[el.dataset.stripe];
