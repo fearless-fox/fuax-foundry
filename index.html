@@ -215,15 +215,15 @@
     const url = STRIPE_LINKS[el.dataset.stripe];
     if (url && url !== "#") { el.href = url; el.removeAttribute('disabled'); el.removeAttribute('aria-disabled'); el.textContent = el.textContent.replace(' — LINK COMING SOON', ''); }
   });
-  // Photo slots: if photos/photo-01.jpg (etc.) exists, swap the placeholder for the image.
+  // Photo slots: if photos/photo-01.jpeg (etc.) exists, swap the placeholder for the image.
   document.querySelectorAll('.print-card[data-photo]').forEach(function (card) {
     const name = card.dataset.photo;
     const img = new Image();
     img.onload = function () {
       const ph = card.querySelector('.ph');
-      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpg'; real.alt = name; ph.replaceWith(real); }
+      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpeg'; real.alt = name; ph.replaceWith(real); }
     };
-    img.src = 'photos/' + name + '.jpg';
+    img.src = 'photos/' + name + '.jpeg';
   });
 </script>
 </body>
