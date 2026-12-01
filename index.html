@@ -199,7 +199,7 @@
 </main>
 <footer>
   FUAX Foundry — the feral fox — f0x0<br>
-  Metal prints made to order by Bay Photo. Prices in USD.
+  Metal prints made to order in the USA
 </footer>
 <script>
   // Stripe links: replace the "#" values with the real Payment Link URLs.
@@ -221,9 +221,9 @@
     const img = new Image();
     img.onload = function () {
       const ph = card.querySelector('.ph');
-      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpeg'; real.alt = name; ph.replaceWith(real); }
+      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpg'; real.alt = name; ph.replaceWith(real); }
     };
-    img.src = 'photos/' + name + '.jpeg';
+    img.src = 'photos/' + name + '.jpg';
   });
 </script>
 </body>
