@@ -26,6 +26,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
   .print-card{background:var(--concrete);border:1px solid #444;padding:0;overflow:hidden}
   .print-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#222}
+  .print-card[data-photo="photo-14"] img{aspect-ratio:auto;height:auto;object-fit:contain}
   .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;
     padding:24px;color:var(--slate);border-bottom:1px solid #444;
     background:repeating-linear-gradient(45deg,#16161a,#16161a 12px,#1c1c21 12px,#1c1c21 24px)}
@@ -33,6 +34,8 @@
   .card-body{padding:16px}
   .card-body h3{margin:0 0 4px;font-size:1.2rem}
   .card-body .from{color:var(--slate);margin:0 0 12px}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+  .lightbox img{max-width:95vw;max-height:95vh}
   .buy{display:block;width:100%;text-align:center;padding:12px;background:var(--fox);color:var(--bone);
     text-decoration:none;font-weight:700;letter-spacing:.05em;border:0;cursor:pointer}
   .buy[disabled]{background:#444;color:#999;cursor:not-allowed}
@@ -187,7 +190,7 @@
   </div>
 
   <h2>Options</h2>
-  <p>Rather than make you jump through a bunch of hoops for the more premium options available just fill <a href="https://foundry-form.netlify.app/"this out</a>  and I'll set it up for you.</p>
+  <p><strong style="text-transform: uppercase;">Rather than make you jump through a bunch of hoops for the more premium options available just fill <a href="https://foundry-form.netlify.app/"></a>this out</a>  and I'll set it up for you.</strong></p>
 
   <div class="note">
     <b>Shipping &amp; timing.</b> Shipping: Economy $7.99 or Standard $11.99 at checkout. US only, no sales tax. Made to order — about 2–3 business days unframed, 6–7 framed, then shipping.
@@ -215,13 +218,28 @@
     const url = STRIPE_LINKS[el.dataset.stripe];
     if (url && url !== "#") { el.href = url; el.removeAttribute('disabled'); el.removeAttribute('aria-disabled'); el.textContent = el.textContent.replace(' — LINK COMING SOON', ''); }
   });
-  // Photo slots: if photos/photo-01.jpeg (etc.) exists, swap the placeholder for the image.
+  // Photo slots: if photos/photo-01.jpg (etc.) exists, swap the placeholder for the image.
   document.querySelectorAll('.print-card[data-photo]').forEach(function (card) {
     const name = card.dataset.photo;
     const img = new Image();
     img.onload = function () {
       const ph = card.querySelector('.ph');
-      if (ph) { const real = document.createElement('img'); real.src = 'photos/' + name + '.jpg'; real.alt = name; ph.replaceWith(real); }
+      if (ph) {
+        const real = document.createElement('img');
+        real.src = 'photos/' + name + '.jpg';
+        real.alt = name;
+        real.style.cursor = 'zoom-in';
+        real.addEventListener('click', function () {
+          const lb = document.createElement('div');
+          lb.className = 'lightbox';
+          const big = document.createElement('img');
+          big.src = real.src;
+          lb.appendChild(big);
+          lb.addEventListener('click', function () { lb.remove(); });
+          document.body.appendChild(lb);
+        });
+        ph.replaceWith(real);
+      }
     };
     img.src = 'photos/' + name + '.jpg';
   });
